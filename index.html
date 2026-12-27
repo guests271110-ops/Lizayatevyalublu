@@ -1,1 +1,441 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Лизы ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ background:#050505;
+ color:white;
+ font-family:Arial,sans-serif;
+ overflow:hidden;
+}
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ background:radial-gradient(ellipse at 50% 45%,rgba(130,0,25,.2),transparent 65%);
+ pointer-events:none;
+}
+#particles{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+ z-index:0;
+}
+.particle{
+ position:absolute;
+ width:2px;height:2px;
+ background:#ff2349;
+ border-radius:50%;
+ box-shadow:0 0 9px #ff1744;
+ animation:float 8s linear infinite;
+}
+@keyframes float{
+ from{transform:translateY(105vh);opacity:0}
+ 20%{opacity:.7}
+ to{transform:translateY(-10vh);opacity:0}
+}
+
+/* Фоновая надпись */
+#backgroundWords{
+ position:fixed;
+ inset:0;
+ overflow:hidden;
+ pointer-events:none;
+ z-index:1;
+}
+.sorry{
+ position:absolute;
+ color:#ff244d;
+ opacity:0;
+ font-size:clamp(24px,6vw,48px);
+ font-weight:bold;
+ white-space:nowrap;
+ text-shadow:0 0 20px rgba(255,0,50,.3);
+ animation:wordMove 3.5s ease-out forwards;
+}
+@keyframes wordMove{
+ 0%{opacity:0;transform:translateX(-35px)}
+ 20%{opacity:.17}
+ 75%{opacity:.13}
+ 100%{opacity:0;transform:translateX(45px)}
+}
+
+/* Основное содержимое */
+main{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:25px 22px 85px;
+ position:relative;
+ z-index:2;
+}
+.slide{
+ display:none;
+ width:100%;
+ max-width:520px;
+ text-align:center;
+ animation:appear .7s ease;
+}
+.slide.active{display:block}
+@keyframes appear{
+ from{opacity:0;transform:translateY(18px)}
+ to{opacity:1;transform:translateY(0)}
+}
+h1{
+ color:#ff244d;
+ font-size:clamp(30px,8vw,46px);
+ text-shadow:0 0 12px #ff1744,0 0 30px #9d001f;
+ margin:18px 0 24px;
+}
+p{
+ color:#eee3e6;
+ font-size:17px;
+ line-height:1.75;
+ margin:13px 0;
+}
+.small{
+ color:#aaa;
+ font-size:12px;
+ letter-spacing:4px;
+ text-transform:uppercase;
+}
+.rose{
+ font-size:85px;
+ filter:drop-shadow(0 0 15px #ff003c);
+ animation:roseGlow 2s infinite alternate;
+}
+@keyframes roseGlow{
+ from{filter:drop-shadow(0 0 8px #ff003c)}
+ to{filter:drop-shadow(0 0 28px #ff1744)}
+}
+.controls{
+ display:flex;
+ justify-content:center;
+ gap:12px;
+ margin-top:30px;
+}
+button{
+ border:1px solid #ff244d;
+ background:rgba(100,0,20,.25);
+ color:white;
+ padding:13px 24px;
+ border-radius:30px;
+ font-size:14px;
+ cursor:pointer;
+ box-shadow:0 0 15px rgba(255,0,50,.2);
+ transition:.2s;
+}
+button:active{
+ transform:scale(.94);
+ background:#720019;
+}
+#counter{
+ color:#777;
+ font-size:12px;
+ letter-spacing:3px;
+ margin-top:18px;
+}
+.progress{
+ position:fixed;
+ bottom:15px;
+ left:50%;
+ transform:translateX(-50%);
+ width:150px;
+ height:3px;
+ background:#292929;
+ border-radius:5px;
+ overflow:hidden;
+ z-index:5;
+}
+#bar{
+ height:100%;
+ width:16.66%;
+ background:#ff1744;
+ box-shadow:0 0 10px #ff1744;
+ transition:.4s;
+}
+
+/* Сердечки */
+.heart{
+ position:fixed;
+ z-index:3;
+ pointer-events:none;
+ color:#ff1744;
+ text-shadow:0 0 12px #ff1744;
+ animation:heartFly 2.5s ease-out forwards;
+}
+@keyframes heartFly{
+ 0%{transform:translate(0,0) scale(.3);opacity:0}
+ 20%{opacity:.8}
+ 100%{transform:translate(var(--x),var(--y)) rotate(35deg) scale(1.4);opacity:0}
+}
+
+/* Музыкальная кнопка */
+#musicButton{
+ position:fixed;
+ bottom:28px;
+ right:16px;
+ z-index:8;
+ padding:10px 15px;
+ font-size:12px;
+ background:rgba(30,0,10,.8);
+}
+@media(max-width:400px){
+ p{font-size:15px;line-height:1.7}
+ .controls button{padding:12px 19px}
+}
+</style>
+</head>
+<body>
+
+<div id="particles"></div>
+<div id="backgroundWords"></div>
+
+<main>
+
+<section class="slide active">
+ <div class="small">Для одного особенного человека</div>
+ <div class="rose">🌹</div>
+ <h1>Для тебя, Лиза</h1>
+ <p>Я хочу кое-что тебе сказать. Просто дочитай до конца.</p>
+ <div class="controls">
+  <button onclick="startExperience()">Начать ❤️</button>
+ </div>
+ <div id="counter">1 / 6</div>
+</section>
+
+<section class="slide">
+ <div class="small">Наша история</div>
+ <h1>С самого начала</h1>
+ <p>Всё началось летом 2024 года, когда мы познакомились.</p>
+ <p>А 7 сентября 2024 года мы начали встречаться. Тогда началась наша общая история.</p>
+ <p>Я дорожу воспоминаниями, связанными с тобой, и не хочу забывать то время, когда мы только узнавали друг друга.</p>
+ <div class="controls">
+  <button onclick="prev()">Назад</button>
+  <button onclick="next()">Дальше ❤️</button>
+ </div>
+ <div id="counter">2 / 6</div>
+</section>
+
+<section class="slide">
+ <div class="small">Ты важна для меня</div>
+ <h1>Что я ценю</h1>
+ <p>Лиза, я ценю в тебе просто то, что ты есть.</p>
+ <p>Мне не нужны какие-то особенные причины, чтобы любить тебя. Я рад, что именно ты появилась в моей жизни.</p>
+ <p>Ты очень важна для меня, и я не хочу, чтобы ты когда-нибудь думала, что это не так.</p>
+ <div class="controls">
+  <button onclick="prev()">Назад</button>
+  <button onclick="next()">Дальше ❤️</button>
+ </div>
+ <div id="counter">3 / 6</div>
+</section>
+
+<section class="slide">
+ <div class="small">От всего сердца</div>
+ <h1>Прости меня</h1>
+ <p>Я понимаю, что вёл себя неправильно и часто делал тебе больно.</p>
+ <p>Мне очень жаль, что из-за моего поведения у тебя появлялись сомнения в том, люблю ли я тебя.</p>
+ <p>Я много чего обещал, но не всегда выполнял свои обещания. Я понимаю, что одних слов уже недостаточно.</p>
+ <div class="controls">
+  <button onclick="prev()">Назад</button>
+  <button onclick="next()">Дальше ❤️</button>
+ </div>
+ <div id="counter">4 / 6</div>
+</section>
+
+<section class="slide">
+ <div class="small">Я хочу всё исправить</div>
+ <h1>Я изменюсь</h1>
+ <p>Я хочу перестать повторять свои ошибки. Хочу научиться слышать тебя и понимать твои чувства.</p>
+ <p>Не хочу давать обещания просто так, если не собираюсь их выполнять. Хочу отвечать за свои слова и поступки.</p>
+ <p>Я хочу не просто говорить, что изменился, а действительно показывать это своим отношением к тебе. Я понимаю, что для этого потребуется время.</p>
+ <div class="controls">
+  <button onclick="prev()">Назад</button>
+  <button onclick="next()">Дальше ❤️</button>
+ </div>
+ <div id="counter">5 / 6</div>
+</section>
+
+<section class="slide">
+ <div class="small">Самое главное</div>
+ <div class="rose">❤️</div>
+ <h1>Я люблю тебя</h1>
+ <p>Лиза, я правда очень сильно тебя люблю. Я не хочу тебя терять, потому что ты для меня очень важна.</p>
+ <p>Я хочу быть с тобой всегда, хочу, чтобы у нас всё получилось и чтобы мы были счастливы вместе.</p>
+ <p>Я не прошу тебя сразу забыть всё плохое. Просто хочу, чтобы ты знала, что я осознал свои ошибки и действительно хочу всё исправить.</p>
+ <p>Я очень хочу, чтобы впереди у нас было ещё много хороших моментов. Я люблю тебя, Лиза. Очень не хочу тебя терять.</p>
+ <div class="controls">
+  <button onclick="prev()">Назад</button>
+ </div>
+ <div id="counter">6 / 6</div>
+</section>
+
+</main>
+
+<button id="musicButton" onclick="toggleMusic()">♫ Музыка: выкл.</button>
+<div class="progress"><div id="bar"></div></div>
+
+<script>
+let current=0;
+const slides=document.querySelectorAll('.slide');
+const bar=document.getElementById('bar');
+const words=document.getElementById('backgroundWords');
+
+let audio=null;
+let musicOn=false;
+let melodyTimer=null;
+let noteIndex=0;
+
+function showSlide(n){
+ slides[current].classList.remove('active');
+ current=n;
+ slides[current].classList.add('active');
+ bar.style.width=((current+1)/slides.length*100)+'%';
+}
+
+function next(){
+ if(current<slides.length-1){
+  effects();
+  clickSound();
+  setTimeout(()=>showSlide(current+1),250);
+ }
+}
+function prev(){
+ if(current>0){
+  effects();
+  clickSound();
+  setTimeout(()=>showSlide(current-1),250);
+ }
+}
+
+function startExperience(){
+ startAudio();
+ effects();
+ clickSound();
+ setTimeout(()=>showSlide(1),250);
+}
+
+function effects(){
+ for(let i=0;i<18;i++){
+  const h=document.createElement('div');
+  h.className='heart';
+  h.textContent=['❤','♥','♡'][Math.floor(Math.random()*3)];
+  h.style.left=(35+Math.random()*30)+'vw';
+  h.style.top=(40+Math.random()*25)+'vh';
+  h.style.fontSize=(16+Math.random()*25)+'px';
+  h.style.setProperty('--x',(Math.random()*400-200)+'px');
+  h.style.setProperty('--y',(Math.random()*-400-50)+'px');
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),2600);
+ }
+
+ for(let i=0;i<5;i++){
+  const s=document.createElement('div');
+  s.className='sorry';
+  s.textContent='Прости меня';
+  s.style.left=Math.random()*55+'vw';
+  s.style.top=(12+Math.random()*75)+'vh';
+  words.appendChild(s);
+  setTimeout(()=>s.remove(),3600);
+ }
+}
+
+/* Создание мягких звуков */
+function setupAudio(){
+ if(!audio){
+  const AudioContext=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContext)return false;
+  audio=new AudioContext();
+ }
+ if(audio.state==='suspended')audio.resume();
+ return true;
+}
+
+function tone(freq,duration,volume,type='sine',delay=0){
+ if(!audio)return;
+ const osc=audio.createOscillator();
+ const gain=audio.createGain();
+ osc.type=type;
+ osc.frequency.setValueAtTime(freq,audio.currentTime+delay);
+ gain.gain.setValueAtTime(0,audio.currentTime+delay);
+ gain.gain.linearRampToValueAtTime(volume,audio.currentTime+delay+.04);
+ gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+delay+duration);
+ osc.connect(gain);
+ gain.connect(audio.destination);
+ osc.start(audio.currentTime+delay);
+ osc.stop(audio.currentTime+delay+duration+.05);
+}
+
+function clickSound(){
+ if(!audio)return;
+ tone(660,.16,.035,'sine');
+ tone(880,.2,.018,'sine',.07);
+}
+
+/* Нежная фоновая мелодия */
+const melody=[
+ [261.63,329.63,392.00],
+ [293.66,349.23,440.00],
+ [261.63,329.63,392.00],
+ [220.00,293.66,349.23],
+ [246.94,329.63,392.00],
+ [220.00,293.66,349.23],
+ [196.00,261.63,329.63],
+ [220.00,293.66,349.23]
+];
+
+function playMelody(){
+ if(!audio||!musicOn)return;
+ const chord=melody[noteIndex%melody.length];
+ chord.forEach((f,i)=>tone(f,2.2,.012,'sine',i*.08));
+ tone(chord[2]*2,1.3,.008,'sine',.15);
+ noteIndex++;
+}
+
+function startAudio(){
+ if(!setupAudio())return;
+ if(musicOn)return;
+ musicOn=true;
+ document.getElementById('musicButton').textContent='♫ Музыка: вкл.';
+ playMelody();
+ melodyTimer=setInterval(playMelody,2100);
+}
+
+function stopAudio(){
+ musicOn=false;
+ clearInterval(melodyTimer);
+ melodyTimer=null;
+ document.getElementById('musicButton').textContent='♫ Музыка: выкл.';
+}
+
+function toggleMusic(){
+ if(musicOn){
+  stopAudio();
+ }else{
+  startAudio();
+ }
+}
+
+/* Красные частицы на фоне */
+const particles=document.getElementById('particles');
+for(let i=0;i<35;i++){
+ const p=document.createElement('div');
+ p.className='particle';
+ p.style.left=Math.random()*100+'%';
+ p.style.animationDelay=Math.random()*8+'s';
+ p.style.animationDuration=(5+Math.random()*8)+'s';
+ particles.appendChild(p);
+}
+</script>
+</body>
+</html>
+
